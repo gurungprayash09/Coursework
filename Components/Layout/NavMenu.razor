@@ -1,0 +1,81 @@
+@using JournalApp.Services
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+
+<div class="nav-container pa-4">
+    <MudNavMenu Label="Main Menu" Color="Color.Primary" Bordered="false" Rounded="true">
+        <div class="user-profile-nav pa-4 mb-4 rounded-xl d-flex align-center gap-3">
+            <MudAvatar Color="Color.Primary" Variant="Variant.Filled" Size="Size.Medium">J</MudAvatar>
+            <div class="user-info">
+                <MudText Typo="Typo.subtitle2" Class="fw-bold peace-text">Journaler</MudText>
+                <MudText Typo="Typo.caption" Class="secondary-text opacity-75">Vibrant Journey</MudText>
+            </div>
+        </div>
+
+        <MudText Typo="Typo.caption" Class="nav-group-header px-4 mb-2">GENERAL</MudText>
+        <MudNavLink href="dashboard" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Bolt" Class="nav-link-premium">Dashboard</MudNavLink>
+        <MudNavLink href="entries" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.AutoStories" Class="nav-link-premium">My Captured Sparks</MudNavLink>
+        <MudNavLink href="calendar" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.CalendarMonth" Class="nav-link-premium">Calendar</MudNavLink>
+        
+        <MudText Typo="Typo.caption" Class="nav-group-header px-4 mt-6 mb-2">ANALYTICS</MudText>
+        <MudNavLink href="analytics" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Insights" Class="nav-link-premium">Insights</MudNavLink>
+        
+        <MudText Typo="Typo.caption" Class="nav-group-header px-4 mt-6 mb-2">ACCOUNT</MudText>
+        <MudNavLink href="settings" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Settings" Class="nav-link-premium">Settings</MudNavLink>
+    </MudNavMenu>
+</div>
+
+<style>
+    .nav-container { height: 100%; }
+    .fw-bold { font-weight: 700 !important; }
+    .opacity-75 { opacity: 0.75; }
+
+    .user-profile-nav {
+        background: rgba(var(--mud-palette-primary-rgb), 0.05);
+        border: 1px solid rgba(var(--mud-palette-primary-rgb), 0.08);
+    }
+    .user-info { overflow: hidden; }
+
+    .nav-group-header {
+        font-weight: 900;
+        letter-spacing: 0.15em;
+        color: var(--mud-palette-text-secondary);
+        font-size: 0.65rem !important;
+        opacity: 0.5;
+    }
+
+    .nav-link-premium {
+        border-radius: 12px !important;
+        margin: 4px 12px !important;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        font-weight: 600 !important;
+        color: var(--mud-palette-text-secondary) !important;
+    }
+    .nav-link-premium:hover {
+        background: rgba(var(--mud-palette-primary-rgb), 0.08) !important;
+        color: var(--mud-palette-primary) !important;
+        transform: translateX(6px);
+    }
+    .nav-link-premium.active {
+        background: var(--mud-palette-primary) !important;
+        color: white !important;
+        box-shadow: 0 8px 16px -4px rgba(var(--mud-palette-primary-rgb), 0.25);
+    }
+    .nav-link-premium .mud-nav-link-icon-default {
+        transition: transform 0.3s ease;
+    }
+    .nav-link-premium:hover .mud-nav-link-icon-default {
+        transform: scale(1.1);
+    }
+
+    .nav-link-premium.logout:hover {
+        background: rgba(var(--mud-palette-error-rgb), 0.08) !important;
+        color: var(--mud-palette-error) !important;
+    }
+</style>
+
+@code {
+    protected override void OnInitialized()
+    {
+    }
+}
