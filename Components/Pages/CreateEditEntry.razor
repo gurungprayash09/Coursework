@@ -3,9 +3,6 @@
 @page "/create-edit-entry"
 @page "/create-edit-entry/{EntryId:int}"
 
-@* [VIVA INFO]: This component uses 'Attribute Routing' to handle BOTH 
-   Creating and Editing in a single file (Code Reuse).
-*@
 @using JournalApp.Services
 @using JournalApp.Models
 @inject JournalService JournalService
@@ -14,7 +11,7 @@
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
 
-<PageTitle>@(IsEditMode ? "Edit Entry" : "Create Entry") - Journal App</PageTitle>
+<PageTitle>@(IsEditMode ? "Edit Entry" : "Create Entry") - Vision Journal</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4 mb-12 animate-fade-in">
     <div class="editor-canvas glass rounded-xxl pa-8 pa-md-12">
@@ -324,7 +321,7 @@
             var pDialog = await DialogService.ShowAsync<JournalPinChallengeDialog>("Security Verification", pParameters, pOptions);
             var pResult = await pDialog.Result;
 
-            if (pResult.Canceled) return;
+            if (pResult == null || pResult.Canceled) return;
         }
 
         var parameters = new DialogParameters();

@@ -6,10 +6,6 @@ using MudBlazor;
 
 namespace JournalApp.Components.Pages
 {
-    
-    // Dashboard page - demonstrates data binding, component lifecycle, and service abstraction.
-    // Following coursework concepts: Dependency Injection, Separation of Concerns, and Event Handling.
-    
     public partial class Dashboard
     {
 
@@ -33,7 +29,6 @@ namespace JournalApp.Components.Pages
             catch (Exception ex)
             {
                 errorMessage = "Failed to load dashboard data. Please try again later.";
-                Console.WriteLine($"[ERROR] Dashboard.OnInitializedAsync: {ex.Message}");
             }
         }
 
@@ -46,10 +41,6 @@ namespace JournalApp.Components.Pages
 
                 // Get recent entries (last 5) for current user
                 recentEntries = await JournalService.GetAllEntriesAsync(page: 1, pageSize: 5);
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error loading dashboard: {ex.Message}");
             }
             finally
             {

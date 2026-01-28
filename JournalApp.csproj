@@ -3,8 +3,6 @@
     <PropertyGroup>
         <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">net9.0-windows10.0.19041.0</TargetFrameworks>
         <TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('windows'))">net9.0-android;net9.0-ios;net9.0-maccatalyst</TargetFrameworks>
-        <!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
-        <!-- <TargetFrameworks>$(TargetFrameworks);net9.0-tizen</TargetFrameworks> -->
 
         <OutputType>Exe</OutputType>
         <RootNamespace>JournalApp</RootNamespace>
@@ -15,18 +13,26 @@
         <Nullable>enable</Nullable>
 
         <!-- Display name -->
-        <ApplicationTitle>Journal App</ApplicationTitle>
+        <ApplicationTitle>Mindful Moments</ApplicationTitle>
 
         <!-- App Identifier -->
-        <ApplicationId>com.journalapp.maui</ApplicationId>
+        <ApplicationId>com.mindfulmoments.maui</ApplicationId>
 
         <!-- Versions -->
         <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
         <ApplicationVersion>1</ApplicationVersion>
 
-        <!-- To develop, package, and publish an app to the Microsoft Store, see: https://aka.ms/MauiTemplateUnpackaged -->
+        <!-- Build Configuration -->
         <WindowsPackageType>None</WindowsPackageType>
         <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+        
+        <!-- Suppress false positive warnings -->
+        <NoWarn>$(NoWarn);CS0414;MUD0002</NoWarn>
+
+        <!-- Runtime Identifiers for physical devices -->
+        <RuntimeIdentifier Condition="'$(TargetFramework)' == 'net9.0-ios'">ios-arm64</RuntimeIdentifier>
+        <RuntimeIdentifier Condition="'$(TargetFramework)' == 'net9.0-maccatalyst'">maccatalyst-arm64</RuntimeIdentifier>
+        <RuntimeIdentifier Condition="'$(TargetFramework)' == 'net9.0-android'">android-arm64</RuntimeIdentifier>
 
         <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
         <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>

@@ -22,7 +22,6 @@ namespace JournalApp.Components.Pages
 
         private AppSettings? settings;
         private string message = "";
-        private bool isSuccess = false;
         private string _selectedTheme = "Dark";
         private string selectedTheme 
         { 
@@ -45,6 +44,7 @@ namespace JournalApp.Components.Pages
         // Export settings
         private DateTime? exportStartDate = DateTime.Today.AddMonths(-1);
         private DateTime? exportEndDate = DateTime.Today;
+        private bool isSuccess = false;
 
         protected override async Task OnInitializedAsync()
         {

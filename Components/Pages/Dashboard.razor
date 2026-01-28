@@ -3,10 +3,7 @@
 @using JournalApp.Data
 @using JournalApp.Models
 
-@* [VIVA INFO]: The Dashboard is the central 'Landing Hub' after login. 
-   It provides a high-level overview (Recent Entries + Quick Stats).
-*@
-<PageTitle>Dashboard - Journal App</PageTitle>
+<PageTitle>Dashboard - Vision Journal</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-8 mb-12">
     @if (!string.IsNullOrEmpty(errorMessage))
@@ -16,13 +13,13 @@
         </MudAlert>
     }
 
-    <div class="d-flex align-center justify-space-between mb-8 animate-fade-in">
+    <div class="d-flex align-center justify-space-between mb-8 gentle-fade-in">
         <div>
-            <MudText Typo="Typo.h3" Class="fw-bold primary-gradient-text">Welcome to JournalApp ✨</MudText>
-            <MudText Typo="Typo.h6" Class="secondary-text mt-1 opacity-75">Unleash your thoughts and track your brilliant progress.</MudText>
+            <MudText Typo="Typo.h3" Class="fw-semi-bold sage-gradient-text">Welcome Back ✨</MudText>
+            <MudText Typo="Typo.h6" Class="secondary-text mt-1 opacity-70">Your creative journey awaits</MudText>
         </div>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Bolt" Size="Size.Large" OnClick='(() => Navigation.NavigateTo("/create-entry"))' Class="rounded-pill px-8 py-3 shadow-lg hover-scale">
-            New Entry
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.AddCircle" Size="Size.Large" OnClick='(() => Navigation.NavigateTo("/create-entry"))' Class="rounded-pill px-8 py-3 shadow-md smooth-hover">
+            Create Entry
         </MudButton>
         
     </div>
@@ -38,46 +35,46 @@
         <!-- Stats Row -->
         <MudGrid Class="mb-10">
             <MudItem xs="12" sm="6" md="3">
-                <div class="stat-card glass shadow-lg border-light vibrant-card">
+                <div class="stat-card calm-card shadow-md border-soft">
                     <div class="stat-content">
-                        <MudText Typo="Typo.h3" Class="fw-extra-bold" Color="Color.Primary">@(analytics?.TotalEntries ?? 0)</MudText>
-                        <MudText Typo="Typo.caption" Class="uppercase-tracking secondary-text">Total Sparks</MudText>
+                        <MudText Typo="Typo.h3" Class="fw-semi-bold" Color="Color.Primary">@(analytics?.TotalEntries ?? 0)</MudText>
+                        <MudText Typo="Typo.caption" Class="uppercase-label secondary-text">Total Entries</MudText>
                     </div>
-                    <div class="stat-icon-wrapper primary-fade">
-                        <MudIcon Icon="@Icons.Material.Filled.HistoryEdu" Color="Color.Primary" />
+                    <div class="stat-icon-wrapper sage-tint">
+                        <MudIcon Icon="@Icons.Material.Filled.Article" Color="Color.Primary" />
                     </div>
                 </div>
             </MudItem>
             <MudItem xs="12" sm="6" md="3">
-                <div class="stat-card glass shadow-lg border-light vibrant-card">
+                <div class="stat-card calm-card shadow-md border-soft">
                     <div class="stat-content">
-                        <MudText Typo="Typo.h3" Class="fw-extra-bold" Color="Color.Secondary">@(analytics?.CurrentStreak ?? 0)</MudText>
-                        <MudText Typo="Typo.caption" Class="uppercase-tracking secondary-text">Energy Streak</MudText>
+                        <MudText Typo="Typo.h3" Class="fw-semi-bold" Color="Color.Secondary">@(analytics?.CurrentStreak ?? 0)</MudText>
+                        <MudText Typo="Typo.caption" Class="uppercase-label secondary-text">Streak Days</MudText>
                     </div>
-                    <div class="stat-icon-wrapper secondary-fade">
-                        <MudIcon Icon="@Icons.Material.Filled.AutoGraph" Color="Color.Secondary" />
+                    <div class="stat-icon-wrapper terracotta-tint">
+                        <MudIcon Icon="@Icons.Material.Filled.Whatshot" Color="Color.Secondary" />
                     </div>
                 </div>
             </MudItem>
             <MudItem xs="12" sm="6" md="3">
-                <div class="stat-card glass shadow-sm border-light">
+                <div class="stat-card calm-card shadow-md border-soft">
                     <div class="stat-content">
-                        <MudText Typo="Typo.h3" Class="fw-extra-bold" Color="Color.Success">@(analytics?.LongestStreak ?? 0)</MudText>
-                        <MudText Typo="Typo.caption" Class="uppercase-tracking secondary-text">Longest Streak</MudText>
+                        <MudText Typo="Typo.h3" Class="fw-semi-bold" Color="Color.Success">@(analytics?.LongestStreak ?? 0)</MudText>
+                        <MudText Typo="Typo.caption" Class="uppercase-label secondary-text">Best Streak</MudText>
                     </div>
-                    <div class="stat-icon-wrapper success-fade">
-                        <MudIcon Icon="@Icons.Material.Filled.EmojiEvents" Color="Color.Success" />
+                    <div class="stat-icon-wrapper growth-tint">
+                        <MudIcon Icon="@Icons.Material.Filled.ShowChart" Color="Color.Success" />
                     </div>
                 </div>
             </MudItem>
             <MudItem xs="12" sm="6" md="3">
-                <div class="stat-card glass shadow-sm border-light">
+                <div class="stat-card calm-card shadow-md border-soft">
                     <div class="stat-content">
-                        <MudText Typo="Typo.h3" Class="fw-extra-bold" Color="Color.Info">@(analytics?.MissedDays ?? 0)</MudText>
-                        <MudText Typo="Typo.caption" Class="uppercase-tracking secondary-text">Days Away</MudText>
+                        <MudText Typo="Typo.h3" Class="fw-semi-bold" Color="Color.Info">@(analytics?.MissedDays ?? 0)</MudText>
+                        <MudText Typo="Typo.caption" Class="uppercase-label secondary-text">Missed Days</MudText>
                     </div>
-                    <div class="stat-icon-wrapper tertiary-fade" style="background: rgba(var(--mud-palette-info-rgb), 0.1);">
-                        <MudIcon Icon="@Icons.Material.Filled.Nightlight" Color="Color.Info" />
+                    <div class="stat-icon-wrapper info-tint">
+                        <MudIcon Icon="@Icons.Material.Filled.CalendarToday" Color="Color.Info" />
                     </div>
                 </div>
             </MudItem>
@@ -87,7 +84,7 @@
             <!-- Recent Entries -->
             <MudItem xs="12" lg="8">
                 <div class="d-flex align-center justify-space-between mb-4 px-2">
-                    <MudText Typo="Typo.h5" Class="fw-bold">Recent Reflections</MudText>
+                    <MudText Typo="Typo.h5" Class="fw-semi-bold">Recent Activity</MudText>
                     <MudButton OnClick='(() => Navigation.NavigateTo("/entries"))' Variant="Variant.Text" Color="Color.Primary" EndIcon="@Icons.Material.Filled.ArrowForward" Class="rounded-pill">View All</MudButton>
                 </div>
 
@@ -95,11 +92,11 @@
                 {
                     <div class="empty-state-card mt-2">
                         <div class="empty-state-icon">
-                            <MudIcon Icon="@Icons.Material.Filled.HistoryEdu" />
+                            <MudIcon Icon="@Icons.Material.Filled.SelfImprovement" />
                         </div>
-                        <MudText Typo="Typo.h5" Class="fw-bold mt-4">No entries yet</MudText>
-                        <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-6 opacity-75">Start your journey today by writing your first reflection.</MudText>
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick='(() => Navigation.NavigateTo("/create-entry"))' Class="rounded-pill px-6">Start Journaling</MudButton>
+                        <MudText Typo="Typo.h5" Class="fw-semi-bold mt-4">Your canvas awaits</MudText>
+                        <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-6 opacity-70">Take a moment to capture your thoughts and begin your mindful journey.</MudText>
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick='(() => Navigation.NavigateTo("/create-entry"))' Class="rounded-pill px-6">Start Reflecting</MudButton>
                     </div>
                 }
                 else
@@ -150,42 +147,42 @@
 
             <!-- Side Cards -->
             <MudItem xs="12" lg="4">
-                <MudText Typo="Typo.h5" Class="fw-bold mb-4 px-2">Insights & Actions</MudText>
+                <MudText Typo="Typo.h5" Class="fw-semi-bold mb-4 px-2">Wellness Snapshot</MudText>
                 <MudStack Spacing="4">
                     <!-- Quick Analytics Card -->
-                    <div class="insight-card info-gradient shadow-md">
+                    <div class="insight-card gentle-gradient shadow-md">
                         <div class="d-flex align-center mb-4">
-                            <MudIcon Icon="@Icons.Material.Filled.Lightbulb" Color="Color.Primary" Class="mr-2" />
-                            <MudText Typo="Typo.h6" Class="fw-bold">Your Mood Vibes</MudText>
+                            <MudIcon Icon="@Icons.Material.Filled.Psychology" Color="Color.Primary" Class="mr-2" />
+                            <MudText Typo="Typo.h6" Class="fw-semi-bold">Emotional Check-in</MudText>
                         </div>
-                        <MudText Typo="Typo.body2" Class="mb-6 opacity-75">Most of your reflections lately have been <b>@analytics?.MostFrequentMood?.ToLower()</b>. Keep up the great work!</MudText>
-                        <MudButton OnClick='(() => Navigation.NavigateTo("/analytics"))' Variant="Variant.Filled" Color="Color.Primary" FullWidth="true" Class="rounded-pill py-2 shadow-sm">Detailed Analytics</MudButton>
+                        <MudText Typo="Typo.body2" Class="mb-6 opacity-70">Your recent entries show a <b>@analytics?.MostFrequentMood?.ToLower()</b> tone. Continue nurturing your well-being.</MudText>
+                        <MudButton OnClick='(() => Navigation.NavigateTo("/analytics"))' Variant="Variant.Filled" Color="Color.Primary" FullWidth="true" Class="rounded-pill py-2 shadow-sm">View Patterns</MudButton>
                     </div>
 
                     <!-- Tags Card -->
                     <MudPaper Class="pa-6 rounded-xl border-none shadow-md overflow-hidden" Elevation="0" Style="background: var(--mud-palette-surface);">
                         <div class="d-flex align-center justify-space-between mb-4">
-                            <MudText Typo="Typo.h6" Class="fw-bold">Popular Tags</MudText>
-                            <MudIcon Icon="@Icons.Material.Filled.Tag" Color="Color.Primary" Size="Size.Small" />
+                            <MudText Typo="Typo.h6" Class="fw-semi-bold">Frequent Themes</MudText>
+                            <MudIcon Icon="@Icons.Material.Filled.LocalOffer" Color="Color.Primary" Size="Size.Small" />
                         </div>
                         @if (analytics?.TagUsageCount != null && analytics.TagUsageCount.Any())
                         {
                             <div class="d-flex flex-wrap gap-2">
                                 @foreach (var tag in analytics.TagUsageCount.Take(10))
                                 {
-                                    <MudChip T="string" Color="Color.Primary" Variant="Variant.Text" Label="true" Size="Size.Small" Class="m-0 hover-scale-small">@tag.Key</MudChip>
+                                    <MudChip T="string" Color="Color.Primary" Variant="Variant.Text" Label="true" Size="Size.Small" Class="m-0">@tag.Key</MudChip>
                                 }
                             </div>
                         }
                         else
                         {
-                            <MudText Typo="Typo.body2" Color="Color.Secondary" Class="opacity-75 pa-4 text-center">No tags yet. Add tags to your entries to see them here!</MudText>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary" Class="opacity-70 pa-4 text-center">Begin tagging your entries to discover recurring themes.</MudText>
                         }
                     </MudPaper>
 
                     <!-- Goal Card -->
-                    <div class="insight-card goal-card text-center">
-                        <MudText Typo="Typo.subtitle1" Class="fw-bold mb-4">Level Up Your Journey</MudText>
+                    <div class="insight-card progress-card text-center">
+                        <MudText Typo="Typo.subtitle1" Class="fw-semi-bold mb-4">Your Progress Journey</MudText>
                         <div class="goal-progress-wrapper mb-4">
                             <MudProgressCircular Color="Color.Primary" Value="@(Math.Min(100, (analytics?.TotalEntries % 20 ?? 0) * 5))" Size="Size.Large" Thickness="6" />
                             <div class="goal-count">
@@ -193,7 +190,7 @@
                                 <MudText Typo="Typo.caption" Color="Color.Secondary">/ 20</MudText>
                             </div>
                         </div>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary">Write <b>@(20 - (analytics?.TotalEntries % 20 ?? 0))</b> more entries to hit your next goal!</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary"><b>@(20 - (analytics?.TotalEntries % 20 ?? 0))</b> more reflections until your next milestone.</MudText>
                     </div>
                 </MudStack>
             </MudItem>
@@ -202,37 +199,34 @@
 </MudContainer>
 
 <style>
-    .fw-extra-bold { font-weight: 900 !important; }
-    .fw-bold { font-weight: 700 !important; }
-    .uppercase-tracking { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; font-weight: 800; }
-    .opacity-75 { opacity: 0.75; }
+    .fw-semi-bold { font-weight: 600 !important; }
+    .uppercase-label { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; font-weight: 600; }
+    .opacity-70 { opacity: 0.7; }
     .secondary-text { color: var(--mud-palette-text-secondary); }
-    .primary-text { color: var(--mud-palette-primary); }
-    .secondary-text-alt { color: var(--mud-palette-secondary); }
-    .tertiary-text { color: var(--mud-palette-tertiary); }
-    .success-text { color: #10b981; }
+    .sage-text { color: var(--mud-palette-primary); }
 
-    .primary-gradient-text {
-        background: linear-gradient(135deg, var(--mud-palette-primary) 0%, var(--mud-palette-secondary) 100%);
+    .sage-gradient-text {
+        background: linear-gradient(120deg, #6366F1 0%, #818CF8 50%, #F59E0B 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
+        font-weight: 600;
     }
 
-    .stat-card.glass {
+    .stat-card.calm-card {
         padding: 1.5rem;
-        border-radius: 1.25rem;
+        border-radius: 14px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         background: var(--mud-palette-surface);
-        border: 1px solid rgba(var(--mud-palette-divider-rgb), 0.05);
+        border: 1px solid rgba(var(--mud-palette-divider-rgb), 0.08);
         height: 100%;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .stat-card.glass:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 12px 20px -8px rgba(0,0,0,0.1);
-        border-color: rgba(var(--mud-palette-primary-rgb), 0.2);
+    .stat-card.calm-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 16px -8px rgba(99, 102, 241, 0.15);
+        border-color: rgba(99, 102, 241, 0.2);
     }
 
     .stat-icon-wrapper {
@@ -244,32 +238,32 @@
         justify-content: center;
         flex-shrink: 0;
     }
-    .primary-fade { background: rgba(var(--mud-palette-primary-rgb), 0.1); }
-    .secondary-fade { background: rgba(var(--mud-palette-secondary-rgb), 0.1); }
-    .tertiary-fade { background: rgba(var(--mud-palette-tertiary-rgb), 0.1); }
-    .success-fade { background: rgba(16, 185, 129, 0.1); }
+    .sage-tint { background: rgba(99, 102, 241, 0.12); }
+    .terracotta-tint { background: rgba(245, 158, 11, 0.12); }
+    .growth-tint { background: rgba(16, 185, 129, 0.12); }
+    .info-tint { background: rgba(59, 130, 246, 0.12); }
 
     .premium-entry-card {
         background: var(--mud-palette-surface);
         padding: 1.25rem;
-        border-radius: 1.25rem;
+        border-radius: 14px;
         display: flex;
         gap: 1.25rem;
         cursor: pointer;
-        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        border: 1px solid rgba(var(--mud-palette-divider-rgb), 0.05);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid rgba(var(--mud-palette-divider-rgb), 0.08);
     }
     .premium-entry-card:hover {
-        transform: scale(1.01);
-        border-color: rgba(var(--mud-palette-primary-rgb), 0.3);
-        box-shadow: 0 8px 16px -4px rgba(0,0,0,0.05);
+        transform: translateY(-2px);
+        border-color: rgba(107, 144, 128, 0.25);
+        box-shadow: 0 6px 16px -6px rgba(107, 144, 128, 0.12);
     }
 
     .entry-mood-indicator {
         position: relative;
         width: 54px;
         height: 54px;
-        border-radius: 14px;
+        border-radius: 12px;
         flex-shrink: 0;
         display: flex;
         align-items: center;
@@ -281,37 +275,37 @@
         position: absolute;
         bottom: -4px;
         right: -4px;
-        background: #1A1F36;
-        border: 2px solid #FFD700;
+        background: #2C3639;
+        border: 2px solid #D4896B;
         border-radius: 50%;
         width: 24px;
         height: 24px;
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        box-shadow: 0 2px 6px rgba(0,0,0,0.3);
     }
-    .entry-mood-indicator.positive { background: rgba(16, 185, 129, 0.08); }
-    .entry-mood-indicator.neutral { background: rgba(59, 130, 246, 0.08); }
-    .entry-mood-indicator.negative { background: rgba(239, 68, 68, 0.08); }
+    .entry-mood-indicator.positive { background: rgba(127, 176, 105, 0.1); }
+    .entry-mood-indicator.neutral { background: rgba(129, 178, 154, 0.1); }
+    .entry-mood-indicator.negative { background: rgba(224, 122, 95, 0.1); }
 
     .modern-tag {
-        background: rgba(var(--mud-palette-primary-rgb), 0.05);
+        background: rgba(107, 144, 128, 0.08);
         color: var(--mud-palette-primary);
         padding: 4px 10px;
         border-radius: 8px;
         font-size: 0.7rem;
-        font-weight: 700;
+        font-weight: 600;
     }
 
     .insight-card {
         padding: 1.5rem;
-        border-radius: 1.25rem;
+        border-radius: 14px;
         background: var(--mud-palette-surface);
-        border: 1px solid rgba(var(--mud-palette-divider-rgb), 0.05);
+        border: 1px solid rgba(var(--mud-palette-divider-rgb), 0.08);
     }
-    .insight-card.info-gradient {
-        background: linear-gradient(135deg, rgba(var(--mud-palette-primary-rgb), 0.03) 0%, rgba(var(--mud-palette-secondary-rgb), 0.03) 100%);
+    .insight-card.gentle-gradient {
+        background: linear-gradient(135deg, rgba(107, 144, 128, 0.04) 0%, rgba(129, 178, 154, 0.04) 100%);
     }
 
     .goal-progress-wrapper { position: relative; display: flex; justify-content: center; }
@@ -323,19 +317,47 @@
         text-align: center;
     }
 
-    .animate-fade-in {
-        animation: fade-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    .gentle-fade-in {
+        animation: gentle-fade 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
     }
 
-    @@keyframes fade-in {
-        from { opacity: 0; transform: translateY(10px); }
+    @@keyframes gentle-fade {
+        from { opacity: 0; transform: translateY(12px); }
         to { opacity: 1; transform: translateY(0); }
     }
+    
     .text-clamp {
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
+    }
+
+    .smooth-hover {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .smooth-hover:hover {
+        transform: translateY(-2px);
+    }
+
+    .empty-state-card {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: var(--mud-palette-surface);
+        border-radius: 16px;
+        border: 2px dashed rgba(var(--mud-palette-divider-rgb), 0.15);
+    }
+    .empty-state-icon {
+        width: 80px;
+        height: 80px;
+        background: rgba(107, 144, 128, 0.08);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        font-size: 2.5rem;
+        color: var(--mud-palette-primary);
     }
 </style>
 

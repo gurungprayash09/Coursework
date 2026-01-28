@@ -164,7 +164,7 @@ namespace JournalApp.Components.Pages
                 var dialog = await DialogService.ShowAsync<JournalPinChallengeDialog>("Security Verification", parameters, options);
                 var result = await dialog.Result;
 
-                if (result.Canceled) return;
+                if (result == null || result.Canceled) return;
             }
 
             // Standard confirmation

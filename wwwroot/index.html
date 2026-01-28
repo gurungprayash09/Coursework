@@ -16,7 +16,8 @@
 
     <div id="app">
         <div style="position:absolute; top:30%; width:100%; text-align:center">
-            <h1>Loading Journal App...</h1>
+            <h1>Loading Vision Journal...</h1>
+            <p id="status">Initializing...</p>
         </div>
     </div>
 
@@ -26,10 +27,22 @@
         <a class="dismiss">🗙</a>
     </div>
 
-    <script src="_framework/blazor.webview.js" autostart="false"></script>
+    <script src="_framework/blazor.webview.js"></script>
     <script src="_content/MudBlazor/MudBlazor.min.js"></script>
     
     <script>
+        // Show status updates
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('status').textContent = 'Blazor starting...';
+        });
+        
+        Blazor.start = (function(originalStart) {
+            return function() {
+                document.getElementById('status').textContent = 'Blazor loaded!';
+                return originalStart.apply(this, arguments);
+            };
+        })(Blazor.start || function() {});
+        
         // Theme Management
         window.themeManager = {
             applyTheme: function(theme) {

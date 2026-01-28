@@ -5,72 +5,71 @@
 <div class="nav-container pa-4">
     <MudNavMenu Label="Main Menu" Color="Color.Primary" Bordered="false" Rounded="true">
         <div class="user-profile-nav pa-4 mb-4 rounded-xl d-flex align-center gap-3">
-            <MudAvatar Color="Color.Primary" Variant="Variant.Filled" Size="Size.Medium">J</MudAvatar>
+            <MudAvatar Color="Color.Primary" Variant="Variant.Filled" Size="Size.Medium">V</MudAvatar>
             <div class="user-info">
-                <MudText Typo="Typo.subtitle2" Class="fw-bold peace-text">Journaler</MudText>
-                <MudText Typo="Typo.caption" Class="secondary-text opacity-75">Vibrant Journey</MudText>
+                <MudText Typo="Typo.subtitle2" Class="fw-semi-bold sage-text">Visionary</MudText>
+                <MudText Typo="Typo.caption" Class="secondary-text opacity-70">Creative Path</MudText>
             </div>
         </div>
 
-        <MudText Typo="Typo.caption" Class="nav-group-header px-4 mb-2">GENERAL</MudText>
-        <MudNavLink href="dashboard" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Bolt" Class="nav-link-premium">Dashboard</MudNavLink>
-        <MudNavLink href="entries" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.AutoStories" Class="nav-link-premium">My Captured Sparks</MudNavLink>
-        <MudNavLink href="calendar" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.CalendarMonth" Class="nav-link-premium">Calendar</MudNavLink>
+        <MudText Typo="Typo.caption" Class="nav-group-header px-4 mb-2">MAIN</MudText>
+        <MudNavLink href="dashboard" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Dashboard" Class="nav-link-serene">Dashboard</MudNavLink>
+        <MudNavLink href="entries" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Article" Class="nav-link-serene">Entries</MudNavLink>
+        <MudNavLink href="calendar" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.EventNote" Class="nav-link-serene">Calendar</MudNavLink>
         
         <MudText Typo="Typo.caption" Class="nav-group-header px-4 mt-6 mb-2">ANALYTICS</MudText>
-        <MudNavLink href="analytics" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Insights" Class="nav-link-premium">Insights</MudNavLink>
+        <MudNavLink href="analytics" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.TrendingUp" Class="nav-link-serene">Analytics</MudNavLink>
         
-        <MudText Typo="Typo.caption" Class="nav-group-header px-4 mt-6 mb-2">ACCOUNT</MudText>
-        <MudNavLink href="settings" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Settings" Class="nav-link-premium">Settings</MudNavLink>
+        <MudText Typo="Typo.caption" Class="nav-group-header px-4 mt-6 mb-2">SYSTEM</MudText>
+        <MudNavLink href="settings" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Settings" Class="nav-link-serene">Settings</MudNavLink>
     </MudNavMenu>
 </div>
 
 <style>
     .nav-container { height: 100%; }
-    .fw-bold { font-weight: 700 !important; }
-    .opacity-75 { opacity: 0.75; }
+    .fw-semi-bold { font-weight: 600 !important; }
+    .opacity-70 { opacity: 0.7; }
 
     .user-profile-nav {
-        background: rgba(var(--mud-palette-primary-rgb), 0.05);
-        border: 1px solid rgba(var(--mud-palette-primary-rgb), 0.08);
+        background: rgba(107, 144, 128, 0.08);
+        border: 1px solid rgba(107, 144, 128, 0.12);
     }
     .user-info { overflow: hidden; }
 
     .nav-group-header {
-        font-weight: 900;
-        letter-spacing: 0.15em;
+        font-weight: 700;
+        letter-spacing: 0.12em;
         color: var(--mud-palette-text-secondary);
-        font-size: 0.65rem !important;
-        opacity: 0.5;
+        font-size: 0.6875rem !important;
+        opacity: 0.45;
     }
 
-    .nav-link-premium {
-        border-radius: 12px !important;
-        margin: 4px 12px !important;
+    .nav-link-serene {
+        border-radius: 10px !important;
+        margin: 4px 10px !important;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-        font-weight: 600 !important;
+        font-weight: 500 !important;
         color: var(--mud-palette-text-secondary) !important;
     }
-    .nav-link-premium:hover {
-        background: rgba(var(--mud-palette-primary-rgb), 0.08) !important;
+    .nav-link-serene:hover {
+        background: rgba(107, 144, 128, 0.1) !important;
         color: var(--mud-palette-primary) !important;
-        transform: translateX(6px);
+        transform: translateX(5px);
     }
-    .nav-link-premium.active {
+    .nav-link-serene.active {
         background: var(--mud-palette-primary) !important;
         color: white !important;
-        box-shadow: 0 8px 16px -4px rgba(var(--mud-palette-primary-rgb), 0.25);
+        box-shadow: 0 4px 12px -4px rgba(107, 144, 128, 0.4);
     }
-    .nav-link-premium .mud-nav-link-icon-default {
+    .nav-link-serene .mud-nav-link-icon-default {
         transition: transform 0.3s ease;
     }
-    .nav-link-premium:hover .mud-nav-link-icon-default {
-        transform: scale(1.1);
+    .nav-link-serene:hover .mud-nav-link-icon-default {
+        transform: scale(1.08);
     }
 
-    .nav-link-premium.logout:hover {
-        background: rgba(var(--mud-palette-error-rgb), 0.08) !important;
-        color: var(--mud-palette-error) !important;
+    .sage-text {
+        color: var(--primary-color) !important;
     }
 </style>
 

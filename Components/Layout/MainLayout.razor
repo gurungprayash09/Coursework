@@ -4,30 +4,26 @@
 @inject SettingsService SettingsService
 @inject IJSRuntime JSRuntime
 
-@* [VIVA INFO]: MainLayout is the 'Shell' of the application. 
-   It contains the Sidebar, Header, and Theme configuration that persist across all pages.
-*@
-
 <MudThemeProvider @ref="@_mudThemeProvider" @bind-IsDarkMode="@_isDarkMode" Theme="_theme" />
 <MudPopoverProvider />
 <MudDialogProvider />
 <MudSnackbarProvider />
 
 <MudLayout>
-    <MudAppBar Elevation="0" Class="glass-appbar px-4 py-2">
-        <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" OnClick="@((e) => DrawerToggle())" Class="hover-rotate" />
-        <MudText Typo="Typo.h5" Class="title-gradient fw-extra-bold ml-2"> JournalApp</MudText>
+    <MudAppBar Elevation="0" Class="serene-appbar px-4 py-2">
+        <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" OnClick="@((e) => DrawerToggle())" Class="smooth-hover" />
+        <MudText Typo="Typo.h5" Class="brand-text fw-semi-bold ml-2">Vision Journal</MudText>
         <MudSpacer />
 
     </MudAppBar>
     
-    <MudDrawer @bind-Open="_drawerOpen" Elevation="0" ClipMode="DrawerClipMode.Always" Class="premium-drawer">
+    <MudDrawer @bind-Open="_drawerOpen" Elevation="0" ClipMode="DrawerClipMode.Always" Class="calm-drawer">
         <MudDrawerHeader Class="pa-6">
             <div class="d-flex align-center gap-3">
-                <div class="logo-circle">
+                <div class="brand-circle">
                     <MudIcon Icon="@Icons.Material.Filled.AutoAwesome" Color="Color.Primary" Size="Size.Medium" />
                 </div>
-                <MudText Typo="Typo.h6" Class="fw-extra-bold primary-text">My Journal</MudText>
+                <MudText Typo="Typo.h6" Class="fw-semi-bold sage-text">Vision Journal</MudText>
             </div>
         </MudDrawerHeader>
         <div class="nav-container px-4">
@@ -35,68 +31,64 @@
         </div>
     </MudDrawer>
 
-    <MudMainContent Class="main-content-fade">
-        <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="my-8 px-6 animate-fade-in">
+    <MudMainContent Class="main-content-smooth">
+        <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="my-8 px-6 gentle-fade-in">
             @Body
         </MudContainer>
     </MudMainContent>
 </MudLayout>
 
 <style>
-    .glass-appbar {
-        backdrop-filter: blur(12px);
-        background: @(_isDarkMode ? "rgba(10, 13, 24, 0.82)" : "rgba(255, 255, 255, 0.82)") !important;
-        border-bottom: 1px solid @(_isDarkMode ? "rgba(255, 255, 255, 0.08)" : "rgba(0, 0, 0, 0.08)");
-        color: @(_isDarkMode ? "#F8FAFC" : "#1A1F36") !important;
+    .serene-appbar {
+        backdrop-filter: blur(16px);
+        background: @(_isDarkMode ? "rgba(26, 31, 28, 0.88)" : "rgba(255, 255, 255, 0.88)") !important;
+        border-bottom: 1px solid @(_isDarkMode ? "rgba(129, 178, 154, 0.1)" : "rgba(107, 144, 128, 0.1)");
+        color: @(_isDarkMode ? "#E8E6E3" : "#2C3639") !important;
         position: sticky !important;
     }
 
-    .title-gradient, .primary-gradient-text {
-        background: linear-gradient(135deg, #4D96FF 0%, #00EA9C 50%, #FF8A8A 100%);
+    .brand-text {
+        background: linear-gradient(120deg, #6B9080 0%, #81B29A 50%, #D4896B 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        letter-spacing: -0.04em;
-        filter: drop-shadow(0 0 1px rgba(255,255,255,0.1));
+        letter-spacing: -0.02em;
+        font-weight: 600;
     }
 
-    .peace-text { color: #4D96FF !important; }
-
-    .fw-extra-bold { font-weight: 900 !important; }
-    .fw-bold { font-weight: 700 !important; }
-
-    .user-pill {
-        background: rgba(77, 150, 255, 0.1);
-        border: 1px solid rgba(77, 150, 255, 0.2);
+    .sage-text { 
+        color: @(_isDarkMode ? "#8FB5A3" : "#6B9080") !important; 
     }
 
-    .premium-drawer {
-        background: @(_isDarkMode ? "#12182B" : "#FDFDFF") !important;
-        border-right: 1px solid @(_isDarkMode ? "rgba(255, 255, 255, 0.08)" : "rgba(0, 0, 0, 0.05)") !important;
+    .fw-semi-bold { font-weight: 600 !important; }
+
+    .calm-drawer {
+        background: @(_isDarkMode ? "#1A1F1C" : "#FEFDFB") !important;
+        border-right: 1px solid @(_isDarkMode ? "rgba(129, 178, 154, 0.1)" : "rgba(107, 144, 128, 0.08)") !important;
     }
 
-    .logo-circle {
-        width: 36px;
-        height: 36px;
-        background: rgba(77, 150, 255, 0.15);
-        border-radius: 12px;
+    .brand-circle {
+        width: 40px;
+        height: 40px;
+        background: rgba(107, 144, 128, 0.12);
+        border-radius: 14px;
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 4px 10px -2px rgba(77, 150, 255, 0.3);
+        box-shadow: 0 4px 12px -2px rgba(107, 144, 128, 0.2);
     }
 
-    .hover-rotate:hover { transform: rotate(90deg); }
-    .animate-fade-in {
-        animation: fade-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    .smooth-hover:hover { 
+        transform: rotate(90deg); 
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .gentle-fade-in {
+        animation: gentle-fade 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
     }
 
-    @@keyframes fade-in {
-        from { opacity: 0; transform: translateY(10px); }
+    @@keyframes gentle-fade {
+        from { opacity: 0; transform: translateY(12px); }
         to { opacity: 1; transform: translateY(0); }
-    }
-
-    .primary-text {
-        color: @(_isDarkMode ? "#60A5FA" : "#4D96FF") !important;
     }
 
     .secondary-text { color: var(--mud-palette-text-secondary) !important; }

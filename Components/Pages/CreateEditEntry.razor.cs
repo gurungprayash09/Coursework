@@ -16,10 +16,6 @@ namespace JournalApp.Components.Pages
     /// </summary>
     public partial class CreateEditEntry
     {
-        private ElementReference contentEditorRef;
-        
-
-
         [Parameter]
         public int? EntryId { get; set; }
 
@@ -39,7 +35,6 @@ namespace JournalApp.Components.Pages
         
         // Enhanced editor features
         private bool showEmojiPicker = false;
-        private string selectedEmojiCategory = "Smileys";
         private bool isFullscreen = false;
         private string autoSaveStatus = "";
         private string autoSaveStatusClass = "";

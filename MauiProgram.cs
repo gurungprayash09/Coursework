@@ -9,8 +9,7 @@ namespace JournalApp
 {
     /// <summary>
     /// The entry point of the .NET MAUI application.
-    /// [VIVA INFO]: This is where 'Dependency Injection' (DI) is configured.
-    /// DI is a design pattern that allows us to develop loosely coupled code.
+    /// Configures Dependency Injection and services.
     /// </summary>
     public static class MauiProgram
     {
